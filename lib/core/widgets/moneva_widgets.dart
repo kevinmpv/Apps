@@ -53,7 +53,10 @@ class MonevaCard extends StatelessWidget {
                 ),
               ],
       ),
-      child: Padding(padding: padding, child: child),
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(padding: padding, child: child),
+      ),
     );
 
     if (onTap == null) return container;

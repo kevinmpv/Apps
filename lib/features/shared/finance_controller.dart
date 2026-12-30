@@ -72,6 +72,109 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
     );
   }
 
+  /// Atomically persists the guided multi-step onboarding wizard data.
+  Future<void> completeOnboardingFull({
+    required String displayName,
+    required CurrencyCode currency,
+    required int initialBalanceMinor,
+    List<Income> incomes = const [],
+    List<Obligation> obligations = const [],
+    List<Budget> budgets = const [],
+    SavingsGoal? initialSavingsGoal,
+  }) async {
+    final current = state.value;
+    if (current == null) return;
+    final userId = current.profile.id;
+    final accounts = List<Account>.from(current.accounts);
+    final mainAccId = accounts.isNotEmpty ? accounts.first.id : null;
+    if (accounts.isNotEmpty) {
+      accounts[0] = accounts[0].copyWith(balanceMinor: initialBalanceMinor);
+    }
+
+    final normalizedIncomes = incomes
+        .map((i) => Income(
+              id: i.id.isEmpty ? _uuid.v4() : i.id,
+              userId: userId,
+              sourceName: i.sourceName,
+              expectedAmountMinor: i.expectedAmountMinor,
+              actualAmountMinor: i.actualAmountMinor,
+              frequency: i.frequency,
+              payDays: i.payDays,
+              dueDate: i.dueDate,
+              receivedAt: i.receivedAt,
+              status: i.status,
+              accountId: mainAccId,
+              description: i.description,
+            ))
+        .toList();
+
+    final today = DateTime.now();
+    final normalizedObligations = obligations
+        .map((o) {
+          final base = Obligation(
+            id: o.id.isEmpty ? _uuid.v4() : o.id,
+            userId: userId,
+            name: o.name,
+            estimatedAmountMinor: o.estimatedAmountMinor,
+            isVariableAmount: o.isVariableAmount,
+            frequency: o.frequency,
+            dueDate: o.dueDate,
+            categoryId: o.categoryId,
+            reminderDaysBefore: o.reminderDaysBefore,
+          );
+          return base.copyWith(
+            status: ObligationStatusEngine.computeStatus(
+              obligation: base,
+              today: today,
+            ),
+          );
+        })
+        .toList()
+      ..sort((a, b) => a.dueDate.compareTo(b.dueDate));
+
+    final normalizedBudgets = budgets
+        .map((b) => Budget(
+              id: b.id.isEmpty ? _uuid.v4() : b.id,
+              userId: userId,
+              periodType: b.periodType,
+              periodStart: b.periodStart,
+              periodEnd: b.periodEnd,
+              categoryId: b.categoryId,
+              limitMinor: b.limitMinor,
+            ))
+        .toList();
+
+    final goals = List<SavingsGoal>.from(current.savingsGoals);
+    if (initialSavingsGoal != null) {
+      goals.add(
+        SavingsGoal(
+          id: initialSavingsGoal.id.isEmpty ? _uuid.v4() : initialSavingsGoal.id,
+          userId: userId,
+          name: initialSavingsGoal.name,
+          targetMinor: initialSavingsGoal.targetMinor,
+          currentMinor: initialSavingsGoal.currentMinor,
+          scheduledContributionMinor: initialSavingsGoal.scheduledContributionMinor,
+          isEmergencyFund: initialSavingsGoal.isEmergencyFund,
+        ),
+      );
+    }
+
+    await _commit(
+      current.copyWith(
+        profile: current.profile.copyWith(
+          displayName: displayName.trim().isEmpty ? 'Usuario' : displayName.trim(),
+          currency: currency,
+          onboardingCompleted: true,
+        ),
+        accounts: accounts,
+        incomes: [...normalizedIncomes, ...current.incomes],
+        obligations: normalizedObligations,
+        budgets: normalizedBudgets,
+        savingsGoals: goals,
+      ),
+    );
+  }
+
   Future<void> updateProfile({
     String? displayName,
     String? email,
