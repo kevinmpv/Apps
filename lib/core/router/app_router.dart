@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/accounts/accounts_screen.dart';
 import '../../features/analysis/analysis_screen.dart';
+import '../../features/assistant/assistant_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
 import '../../features/notifications/notifications_screen.dart';
@@ -59,6 +60,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/notificaciones',
         builder: (_, _) => const NotificationsScreen(),
+      ),
+      GoRoute(
+        path: '/asistente',
+        builder: (_, _) => const AssistantScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

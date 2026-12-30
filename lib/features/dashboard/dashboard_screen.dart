@@ -33,6 +33,11 @@ class DashboardScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
+            tooltip: 'Asistente MONEVA',
+            onPressed: () => context.push('/asistente'),
+            icon: const Icon(Icons.auto_awesome_outlined, color: AppColors.emerald),
+          ),
+          IconButton(
             tooltip: 'Notificaciones',
             onPressed: () => context.push('/notificaciones'),
             icon: Badge(

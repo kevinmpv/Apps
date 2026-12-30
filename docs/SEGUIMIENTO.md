@@ -37,15 +37,16 @@
   - Exportación CSV RFC 4180 (`CsvExportService`) con vista previa y copia al portapapeles desde `ProfileScreen`.
   - Reglas de seguridad `firestore.rules` (aislamiento estricto por `request.auth.uid == userId`) y guía `docs/FIREBASE_SETUP.md`.
   - Motor `ReminderPlanner` y centro de alertas `NotificationsScreen` (`/notificaciones`) con campana y contador en vivo en `DashboardScreen`.
-- **Pruebas:** 11 unit tests del motor financiero + 3 tests de `SimulationEngine` + 2 tests de `FinancialInsightsEngine` + 1 test de `CsvExportService` + 1 test de `ReminderPlanner` + 4 pruebas de `FinanceController` + widget test de onboarding → shell de 5 pestañas (**23 pruebas**).
+  - Asistente financiero local (`FinancialAssistantEngine` + `AssistantScreen`, `/asistente`) basado en datos reales y sin ejecutar operaciones automáticas.
+- **Pruebas:** 11 unit tests del motor financiero + 3 tests de `SimulationEngine` + 2 tests de `FinancialInsightsEngine` + 1 test de `CsvExportService` + 1 test de `ReminderPlanner` + 1 test de `FinancialAssistantEngine` + 4 pruebas de `FinanceController` + widget test de onboarding → shell de 5 pestañas (**24 pruebas**).
 
 ## Funciones en desarrollo
-- Ninguna. Base local + V2 núcleo + exportación CSV + alertas en vivo + reglas Firestore completadas y verificadas.
+- Ninguna. Base local + V2 núcleo + exportación CSV + alertas en vivo + asistente local + reglas Firestore completadas y verificadas.
 
 ## Funciones pendientes (requieren servicios externos / Firebase / plugins nativos)
 - **Fase 3:** Conectar proyecto Firebase real siguiendo `docs/FIREBASE_SETUP.md`.
 - **Fase 6 (nativo):** Conectar `ReminderPlanner` a `flutter_local_notifications` + `timezone` (`America/Costa_Rica`).
-- **Fase 10 (integraciones externas):** OCR de comprobantes (Google ML Kit), integración opcional de correo (OAuth), exportación PDF/Excel nativa y asistente IA vía Cloud Function segura.
+- **Fase 10 (integraciones externas):** OCR de comprobantes (Google ML Kit), integración opcional de correo (OAuth), exportación PDF/Excel nativa y modo LLM del asistente IA vía Cloud Function segura.
 
 ## Errores detectados
 - Ninguno tras `flutter analyze` y `flutter test`.
