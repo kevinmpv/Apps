@@ -10,7 +10,10 @@ class LocalFinanceRepository implements FinanceRepository {
 
   final SharedPreferences _prefs;
 
-  String _keyFor(String userId) => 'moneva_snapshot_v1_$userId';
+  String _keyFor(String userId) {
+    final safeId = userId.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+    return 'moneva_snapshot_v1_$safeId';
+  }
 
   @override
   Future<FinanceSnapshot> load(String userId) async {

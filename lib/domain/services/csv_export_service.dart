@@ -22,7 +22,7 @@ abstract final class CsvExportService {
         inc.status.label,
         Money(inc.effectiveAmountMinor, currency).format(),
         inc.frequency.label,
-      ]));
+      ], rawAmountIndex: 5));
     }
 
     for (final exp in snapshot.expenses) {
@@ -34,7 +34,7 @@ abstract final class CsvExportService {
         exp.expenseType.label,
         Money(-exp.amountMinor, currency).format(),
         exp.description ?? '',
-      ]));
+      ], rawAmountIndex: 5));
     }
 
     for (final ob in snapshot.obligations) {
@@ -46,7 +46,7 @@ abstract final class CsvExportService {
         ob.status.label,
         Money(ob.effectiveAmountMinor, currency).format(),
         ob.frequency.label,
-      ]));
+      ], rawAmountIndex: 5));
     }
 
     for (final sub in snapshot.subscriptions) {
@@ -58,7 +58,7 @@ abstract final class CsvExportService {
         sub.isActive ? 'Activa' : 'Pausada',
         Money(sub.amountMinor, currency).format(),
         sub.frequency.label,
-      ]));
+      ], rawAmountIndex: 5));
     }
 
     return buffer.toString();
@@ -67,12 +67,32 @@ abstract final class CsvExportService {
   static String _fmtDate(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
-  static String _row(List<String> fields) => fields.map(_escape).join(',');
+  static String _row(List<String> fields, {int? rawAmountIndex}) {
+    return List<String>.generate(fields.length, (i) {
+      final sanitizeFormula = i != rawAmountIndex;
+      return _escape(fields[i], sanitizeFormula: sanitizeFormula);
+    }).join(',');
+  }
 
-  static String _escape(String value) {
-    if (value.contains(',') || value.contains('"') || value.contains('\n')) {
-      return '"${value.replaceAll('"', '""')}"';
+  static String _escape(String value, {bool sanitizeFormula = true}) {
+    var safe = value;
+    if (sanitizeFormula && safe.isNotEmpty) {
+      final first = safe[0];
+      if (first == '=' ||
+          first == '+' ||
+          first == '-' ||
+          first == '@' ||
+          first == '\t' ||
+          first == '\r') {
+        safe = "'$safe";
+      }
     }
-    return value;
+    if (safe.contains(',') ||
+        safe.contains('"') ||
+        safe.contains('\n') ||
+        safe.contains('\r')) {
+      return '"${safe.replaceAll('"', '""')}"';
+    }
+    return safe;
   }
 }

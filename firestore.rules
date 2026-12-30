@@ -7,11 +7,13 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.id == userId;
 
       match /{subcollection}/{docId} {
-        allow read, write: if isOwner(userId)
-          && subcollection in [
+        function isAllowedSubcollection() {
+          return subcollection in [
             'accounts',
             'categories',
             'incomes',
@@ -29,6 +31,12 @@ service cloud.firestore {
             'simulations',
             'insights'
           ];
+        }
+
+        allow read, delete: if isOwner(userId) && isAllowedSubcollection();
+        allow create, update: if isOwner(userId)
+          && isAllowedSubcollection()
+          && request.resource.data.userId == userId;
       }
     }
 

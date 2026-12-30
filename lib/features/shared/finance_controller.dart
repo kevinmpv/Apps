@@ -204,7 +204,7 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
     String? description,
   }) async {
     final current = state.value;
-    if (current == null) return;
+    if (current == null || sourceName.trim().isEmpty || amountMinor <= 0) return;
 
     final mainAccountId = current.accounts.isNotEmpty ? current.accounts.first.id : null;
     final income = Income(
@@ -245,7 +245,7 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
     String? description,
   }) async {
     final current = state.value;
-    if (current == null) return;
+    if (current == null || title.trim().isEmpty || amountMinor <= 0) return;
 
     final mainAccountId = current.accounts.isNotEmpty ? current.accounts.first.id : null;
     final expense = Expense(
@@ -285,7 +285,7 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
     int reminderDaysBefore = 3,
   }) async {
     final current = state.value;
-    if (current == null) return;
+    if (current == null || name.trim().isEmpty || amountMinor <= 0) return;
 
     final base = Obligation(
       id: _uuid.v4(),
@@ -296,7 +296,7 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
       frequency: frequency,
       dueDate: dueDate,
       categoryId: categoryId,
-      reminderDaysBefore: reminderDaysBefore,
+      reminderDaysBefore: reminderDaysBefore.clamp(0, 30),
     );
     final refreshed = base.copyWith(
       status: ObligationStatusEngine.computeStatus(
@@ -320,7 +320,7 @@ class FinanceController extends AsyncNotifier<FinanceSnapshot> {
     required String method,
   }) async {
     final current = state.value;
-    if (current == null) return;
+    if (current == null || amountMinor <= 0) return;
 
     final idx = current.obligations.indexWhere((o) => o.id == obligationId);
     if (idx == -1) return;

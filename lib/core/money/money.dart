@@ -17,14 +17,17 @@ final class Money extends Equatable implements Comparable<Money> {
     return Money(major * 100, currency);
   }
 
+  static const int _maxSafeMajorUnits = 9000000000000; // 9 trillion major units
+
   /// Parses a user-entered string (handles `250000`, `250.000`, `250,000.50`, `250.000,50`).
   static Money? tryParse(String raw, [CurrencyCode currency = CurrencyCode.crc]) {
+    if (raw.length > 32) return null;
     final cleaned = raw.trim().replaceAll(RegExp(r'[^\d.,-]'), '');
     if (cleaned.isEmpty || cleaned == '-') return null;
 
     final isNegative = cleaned.startsWith('-');
     final unsigned = isNegative ? cleaned.substring(1) : cleaned;
-    if (unsigned.isEmpty) return null;
+    if (unsigned.isEmpty || unsigned.contains('-')) return null;
 
     final lastComma = unsigned.lastIndexOf(',');
     final lastDot = unsigned.lastIndexOf('.');
@@ -59,7 +62,7 @@ final class Money extends Equatable implements Comparable<Money> {
     if (parts.length > 2) return null;
     final wholeStr = parts[0].isEmpty ? '0' : parts[0];
     final whole = int.tryParse(wholeStr);
-    if (whole == null) return null;
+    if (whole == null || whole > _maxSafeMajorUnits) return null;
 
     int frac = 0;
     if (parts.length == 2) {
