@@ -7,6 +7,7 @@ import '../../core/money/currency.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/moneva_widgets.dart';
 import '../../domain/services/csv_export_service.dart';
+import '../../domain/services/pdf_export_service.dart';
 import '../shared/finance_controller.dart';
 
 class ProfileScreen extends ConsumerWidget {
@@ -131,6 +132,29 @@ class ProfileScreen extends ConsumerWidget {
                           child: const Text('Copiado al portapapeles'),
                         ),
                       ],
+                    ),
+                  );
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          MonevaCard(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.picture_as_pdf_outlined, color: AppColors.emerald),
+              title: const Text('Generar informe PDF'),
+              subtitle: const Text('Resumen financiero A4 listo para compartir'),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () async {
+                final bytes = await PdfExportService.buildFinancialReport(snapshot);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        'Informe PDF generado correctamente (${(bytes.length / 1024).toStringAsFixed(1)} KB).',
+                      ),
                     ),
                   );
                 }
