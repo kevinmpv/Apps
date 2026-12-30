@@ -34,7 +34,7 @@ abstract final class PdfExportService {
             child: pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: [
-                pw.Text('MONEVA — Informe Financiero',
+                pw.Text('MONIVA — Informe Financiero',
                     style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold)),
                 pw.Text(snapshot.profile.displayName, style: const pw.TextStyle(fontSize: 12)),
               ],

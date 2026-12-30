@@ -1,4 +1,4 @@
-# Ficha Comercial de Tiendas — MONEVA
+# Ficha Comercial de Tiendas — MONIVA
 
 > Textos listos para copiar y pegar en **Google Play Console** y **Apple App Store Connect**, respetando los límites de caracteres de cada tienda.
 
@@ -8,7 +8,7 @@
 
 ### Nombre / Título (máx. 30 caracteres)
 ```text
-MONEVA: Finanzas Personales
+MONIVA: Finanzas Personales
 ```
 *(27 caracteres)*
 
@@ -35,17 +35,17 @@ Organiza tus quincenas, anticipa tus recibos y conoce exactamente cuánto dinero
 ## 2. Descripción completa (Google Play & App Store)
 
 ```text
-Toma el control real de tu dinero con MONEVA, tu asistente inteligente de finanzas personales diseñado con una experiencia moderna, elegante y fácil de usar.
+Toma el control real de tu dinero con MONIVA, tu asistente inteligente de finanzas personales diseñado con una experiencia moderna, elegante y fácil de usar.
 
-MONEVA no es una hoja de cálculo ni una app bancaria tradicional. Te ayuda a planificar tus quincenas, anticipar tus pagos y saber exactamente cuánto dinero tienes disponible hoy sin comprometer tus recibos ni tus metas de ahorro.
+MONIVA no es una hoja de cálculo ni una app bancaria tradicional. Te ayuda a planificar tus quincenas, anticipar tus pagos y saber exactamente cuánto dinero tienes disponible hoy sin comprometer tus recibos ni tus metas de ahorro.
 
-¿POR QUÉ MONEVA?
+¿POR QUÉ MONIVA?
 
 • DINERO REALMENTE DISPONIBLE
 Diferencia claramente tu saldo total del dinero que puedes gastar libremente, descontando tus obligaciones pendientes y tus fondos de ahorro sin duplicar ningún gasto.
 
 • PLANIFICACIÓN QUINCENAL Y MENSUAL
-Organiza tus ingresos (semanales, quincenales, mensuales o irregulares) según tus fechas reales de cobro. MONEVA calcula qué pagos debes cubrir antes de tu próximo ingreso y te alerta si existe algún faltante.
+Organiza tus ingresos (semanales, quincenales, mensuales o irregulares) según tus fechas reales de cobro. MONIVA calcula qué pagos debes cubrir antes de tu próximo ingreso y te alerta si existe algún faltante.
 
 • CALENDARIO Y CONTROL DE PAGOS
 Registra alquiler, electricidad, agua, internet, telefonía, préstamos y más. Visualiza tus vencimientos por fecha, filtra por estado (pendiente, próximo, pagado o vencido) y marca tus pagos en segundos.
@@ -63,7 +63,7 @@ Compara tu mes o quincena actual contra el periodo anterior, descubre tu categor
 Consulta en lenguaje natural cuánto dinero tienes disponible, cuánto has gastado este mes, qué pagos tienes pendientes o si puedes realizar una compra usando tus propios datos reales.
 
 • EXPORTACIÓN Y PRIVACIDAD
-Exporta tus registros en CSV o genera un informe financiero en PDF desde la app. Tus datos financieros se mantienen bajo tu control y MONEVA nunca realiza operaciones bancarias automáticas ni modifica tus ahorros sin tu confirmación.
+Exporta tus registros en CSV o genera un informe financiero en PDF desde la app. Tus datos financieros se mantienen bajo tu control y MONIVA nunca realiza operaciones bancarias automáticas ni modifica tus ahorros sin tu confirmación.
 
 CONFIGURACIÓN GUIADA EN 5 PASOS
 Empieza en menos de 2 minutos con nuestro asistente paso a paso que te ayuda a registrar tu saldo, fechas de cobro, recibos fijos y presupuestos iniciales.
@@ -107,7 +107,7 @@ finanzas,presupuesto,ahorro,gastos,quincena,pagos,recibos,colones,dinero,cuentas
 | **Idioma principal** | Español (Costa Rica / Latinoamérica) |
 | **Clasificación de contenido** | Para todo público (Everyone / 4+) |
 | **Política de privacidad** | `docs/privacy_policy.html` *(publicar y pegar URL pública)* |
-| **Datos de contacto** | Reemplazar `soporte@moneva.app` por tu correo oficial |
+| **Datos de contacto** | Reemplazar `soporte@moniva.app` por tu correo oficial |
 | **Íconos maestros** | `assets/icon/moneva_icon_1024.png` (App Store) · `assets/icon/moneva_playstore_512.png` (Google Play) |
 | **Banner Google Play (`1024×500`)** | `assets/store/feature_graphic_1024x500.png` |
 | **¿Contiene anuncios?** | No |

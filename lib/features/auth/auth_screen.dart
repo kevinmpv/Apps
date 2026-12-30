@@ -66,7 +66,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                       const SizedBox(width: 12),
                       const Text(
-                        'MONEVA',
+                        'MONIVA',
                         style: TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w800,

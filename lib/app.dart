@@ -15,7 +15,7 @@ class MonevaApp extends ConsumerWidget {
         ref.watch(financeControllerProvider).value?.profile.isDarkMode ?? true;
 
     return MaterialApp.router(
-      title: 'MONEVA',
+      title: 'MONIVA',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

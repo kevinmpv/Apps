@@ -23,7 +23,7 @@ class DashboardScreen extends ConsumerWidget {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('MONEVA'),
+            const Text('MONIVA'),
             if (asyncSnapshot.value != null)
               Text(
                 'Hola, ${asyncSnapshot.value!.profile.displayName}',
@@ -33,7 +33,7 @@ class DashboardScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Asistente MONEVA',
+            tooltip: 'Asistente MONIVA',
             onPressed: () => context.push('/asistente'),
             icon: const Icon(Icons.auto_awesome_outlined, color: AppColors.emerald),
           ),

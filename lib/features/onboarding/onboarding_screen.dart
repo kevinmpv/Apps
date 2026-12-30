@@ -274,7 +274,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   ),
                   const SizedBox(width: 10),
                   const Text(
-                    'MONEVA',
+                    'MONIVA',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
@@ -405,7 +405,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 10),
         _buildInstructionBanner(
           context,
-          'En menos de 2 minutos te pediremos tu saldo, fechas de cobro y recibos fijos. Así MONEVA calculará cuánto dinero puedes gastar realmente sin quedarte corto antes de tu próximo pago.',
+          'En menos de 2 minutos te pediremos tu saldo, fechas de cobro y recibos fijos. Así MONIVA calculará cuánto dinero puedes gastar realmente sin quedarte corto antes de tu próximo pago.',
         ),
         MonevaCard(
           child: Column(
@@ -493,7 +493,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 10),
         _buildInstructionBanner(
           context,
-          'Indica tu salario u otras entradas de dinero y la fecha en que cobras. MONEVA usará estas fechas para saber qué recibos debes cubrir antes del próximo pago.',
+          'Indica tu salario u otras entradas de dinero y la fecha en que cobras. MONIVA usará estas fechas para saber qué recibos debes cubrir antes del próximo pago.',
         ),
         MonevaCard(
           child: Column(
@@ -628,7 +628,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 10),
         _buildInstructionBanner(
           context,
-          'Toca un ejemplo rápido o escribe cada pago obligatorio (alquiler, luz, agua, internet, préstamo). MONEVA reservará ese dinero y te avisará antes de que venza.',
+          'Toca un ejemplo rápido o escribe cada pago obligatorio (alquiler, luz, agua, internet, préstamo). MONIVA reservará ese dinero y te avisará antes de que venza.',
         ),
         Wrap(
           spacing: 8,

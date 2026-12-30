@@ -1,7 +1,7 @@
-# Guía de Publicación en Google Play Store y Apple App Store — MONEVA
+# Guía de Publicación en Google Play Store y Apple App Store — MONIVA
 
-La aplicación **MONEVA** ya tiene configurados:
-- **Nombre visible:** `MONEVA` en Android (`AndroidManifest.xml`) e iOS (`Info.plist`).
+La aplicación **MONIVA** ya tiene configurados:
+- **Nombre visible:** `MONIVA` en Android (`AndroidManifest.xml`) e iOS (`Info.plist`).
 - **Application ID (Android):** `com.moneva.app` (`android/app/build.gradle.kts`).
 - **Íconos oficiales:** generados para Android (`mipmap-*`), iOS (`AppIcon.appiconset` RGB sin transparencia), Web y maestros de tienda (`assets/icon/moneva_icon_1024.png` y `moneva_playstore_512.png`).
 - **Política de Privacidad:** lista en `docs/privacy_policy.html` (reemplazar correo de soporte antes de publicar).
@@ -30,7 +30,7 @@ La aplicación **MONEVA** ya tiene configurados:
    ```
    Archivo generado: `build/app/outputs/bundle/release/app-release.aab`.
 5. **Subir a Google Play Console:**
-   - Completar ficha de la app (nombre **MONEVA**, descripción corta/larga, capturas, ícono `512×512`, banner `1024×500`).
+   - Completar ficha de la app (nombre **MONIVA**, descripción corta/larga, capturas, ícono `512×512`, banner `1024×500`).
    - Agregar **URL de Política de Privacidad** (obligatoria para apps de finanzas).
    - Declarar clasificación de contenido y seguridad de datos.
    - Publicar primero en **Prueba interna / cerrada** y luego en **Producción**.

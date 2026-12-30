@@ -25,7 +25,7 @@ class _InMemoryFinanceRepository implements FinanceRepository {
 }
 
 void main() {
-  testWidgets('MONEVA 5-step guided onboarding persists incomes, obligations, and shows live Dashboard', (tester) async {
+  testWidgets('MONIVA 5-step guided onboarding persists incomes, obligations, and shows live Dashboard', (tester) async {
     final repo = _InMemoryFinanceRepository();
     await tester.pumpWidget(
       ProviderScope(
@@ -36,7 +36,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Step 1: Profile & currency
-    expect(find.text('MONEVA'), findsOneWidget);
+    expect(find.text('MONIVA'), findsOneWidget);
     expect(find.text('Paso 1 de 5'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, 'Kevin');
     await tester.tap(find.text('Continuar'));

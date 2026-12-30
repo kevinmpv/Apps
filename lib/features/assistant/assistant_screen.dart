@@ -26,7 +26,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     const _ChatMessage(
       isUser: false,
       text:
-          'Hola, soy tu asistente financiero de MONEVA. Consulto únicamente tus datos reales y nunca modifico tus cuentas ni ahorros sin confirmación.\n\n¿Qué te gustaría consultar?',
+          'Hola, soy tu asistente financiero de MONIVA. Consulto únicamente tus datos reales y nunca modifico tus cuentas ni ahorros sin confirmación.\n\n¿Qué te gustaría consultar?',
     ),
   ];
 
@@ -82,7 +82,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Scaffold(
-      appBar: AppBar(title: const Text('Asistente MONEVA')),
+      appBar: AppBar(title: const Text('Asistente MONIVA')),
       body: Column(
         children: [
           Expanded(
