@@ -109,5 +109,6 @@ finanzas,presupuesto,ahorro,gastos,quincena,pagos,recibos,colones,dinero,cuentas
 | **Política de privacidad** | `docs/privacy_policy.html` *(publicar y pegar URL pública)* |
 | **Datos de contacto** | Reemplazar `soporte@moneva.app` por tu correo oficial |
 | **Íconos maestros** | `assets/icon/moneva_icon_1024.png` (App Store) · `assets/icon/moneva_playstore_512.png` (Google Play) |
+| **Banner Google Play (`1024×500`)** | `assets/store/feature_graphic_1024x500.png` |
 | **¿Contiene anuncios?** | No |
 | **¿Realiza transacciones bancarias reales?** | No |
