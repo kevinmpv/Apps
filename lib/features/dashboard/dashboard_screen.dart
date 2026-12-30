@@ -33,6 +33,16 @@ class DashboardScreen extends ConsumerWidget {
         ),
         actions: [
           IconButton(
+            tooltip: 'Notificaciones',
+            onPressed: () => context.push('/notificaciones'),
+            icon: Badge(
+              isLabelVisible: ref.watch(liveAlertsProvider).isNotEmpty,
+              label: Text('${ref.watch(liveAlertsProvider).length}'),
+              backgroundColor: AppColors.error,
+              child: const Icon(Icons.notifications_outlined),
+            ),
+          ),
+          IconButton(
             tooltip: 'Calendario de pagos',
             onPressed: () => context.push('/calendario'),
             icon: const Icon(Icons.calendar_month_outlined),

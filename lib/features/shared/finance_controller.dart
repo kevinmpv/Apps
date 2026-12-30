@@ -9,6 +9,7 @@ import '../../domain/entities/entities.dart';
 import '../../domain/services/available_money_calculator.dart';
 import '../../domain/services/income_distribution_engine.dart';
 import '../../domain/services/obligation_status_engine.dart';
+import '../../domain/services/reminder_planner.dart';
 
 const _uuid = Uuid();
 const defaultLocalUserId = 'local_user';
@@ -685,5 +686,20 @@ final currentDistributionProvider = Provider<IncomeDistributionPlan?>((ref) {
     variableBudgets: variableBudgets,
     scheduledSavings: Money(scheduledSavingsMinor, currency),
     currency: currency,
+  );
+});
+
+final liveAlertsProvider = Provider<List<ScheduledReminder>>((ref) {
+  final snapshot = ref.watch(financeControllerProvider).value;
+  if (snapshot == null) return const [];
+  return ReminderPlanner.buildLiveAlerts(
+    obligations: snapshot.obligations,
+    subscriptions: snapshot.subscriptions,
+    budgets: snapshot.budgets,
+    expenses: snapshot.expenses,
+    categories: snapshot.categories,
+    preferences: snapshot.profile.notificationPreferences,
+    today: DateTime.now(),
+    currency: snapshot.profile.currency,
   );
 });

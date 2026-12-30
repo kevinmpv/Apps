@@ -6,6 +6,7 @@ import '../../features/accounts/accounts_screen.dart';
 import '../../features/analysis/analysis_screen.dart';
 import '../../features/calendar/calendar_screen.dart';
 import '../../features/dashboard/dashboard_screen.dart';
+import '../../features/notifications/notifications_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/plan/plan_screen.dart';
 import '../../features/profile/profile_screen.dart';
@@ -54,6 +55,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/suscripciones',
         builder: (_, _) => const SubscriptionsScreen(),
+      ),
+      GoRoute(
+        path: '/notificaciones',
+        builder: (_, _) => const NotificationsScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
