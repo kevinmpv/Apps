@@ -3,6 +3,8 @@
 La aplicación **MONEVA** ya tiene configurados:
 - **Nombre visible:** `MONEVA` en Android (`AndroidManifest.xml`) e iOS (`Info.plist`).
 - **Application ID (Android):** `com.moneva.app` (`android/app/build.gradle.kts`).
+- **Íconos oficiales:** generados para Android (`mipmap-*`), iOS (`AppIcon.appiconset` RGB sin transparencia), Web y maestros de tienda (`assets/icon/moneva_icon_1024.png` y `moneva_playstore_512.png`).
+- **Política de Privacidad:** lista en `docs/privacy_policy.html` (reemplazar correo de soporte antes de publicar).
 - **Firma de release preparada:** lee automáticamente `android/key.properties` si existe (sin subir llaves privadas a Git).
 - **CI automático:** GitHub Actions genera **`.apk`**, **`.aab` (Google Play)** y valida la compilación de **iOS** en `macos-latest`.
 
