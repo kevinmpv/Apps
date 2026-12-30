@@ -7,6 +7,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     runs-on: ubuntu-latest
@@ -55,6 +58,17 @@ jobs:
           name: moneva-android-aab
           path: build/app/outputs/bundle/release/app-release.aab
           retention-days: 30
+
+      - name: Publish direct APK Release for Android
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-android
+          name: MONEVA — Último APK (Android)
+          body: |
+            Toca **app-release.apk** abajo para descargarlo directamente en tu Android e instalarlo.
+          make_latest: "true"
+          files: build/app/outputs/flutter-apk/app-release.apk
 
   build-ios:
     runs-on: macos-latest
